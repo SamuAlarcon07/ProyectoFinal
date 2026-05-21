@@ -1,9 +1,18 @@
 package co.edu.uniquindio.proyectofinal;
 
 import javafx.application.Application;
+import javafx.stage.Stage;
 
-public class App {
+public class App extends Application {
+
+    @Override
+    public void start(Stage stage) {
+
+        stage.setTitle("TECH PARK UQ");
+        stage.show();
+    }
+
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        launch(args);
     }
 }
