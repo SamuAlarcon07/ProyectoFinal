@@ -49,46 +49,30 @@ public class Atraccion implements Accesible {
     @Override
     public boolean permitirIngreso(Visitante visitante){
 
-        /*
-        REGLA 1:
-        La atracción debe estar activa
-         */
+
 
         if(estado != EstadoAtraccion.ACTIVA){
             return false;
         }
 
-        /*
-        REGLA 2:
-        Validar edad mínima
-         */
 
         if(visitante.getEdad() < edadMinima){
             return false;
         }
 
-        /*
-        REGLA 3:
-        Validar altura mínima
-         */
+
 
         if(visitante.getEstatura() < alturaMinima){
             return false;
         }
 
-        /*
-        REGLA 4:
-        Validar capacidad máxima
-         */
+
 
         if(visitantesActuales >= capacidadMaxima){
             return false;
         }
 
-        /*
-        REGLA 5:
-        Validar pago adicional
-         */
+
 
         if(costoAdicional > 0 &&
                 visitante.getTicket() instanceof TicketGeneral){
@@ -101,10 +85,7 @@ public class Atraccion implements Accesible {
             }
         }
 
-        /*
-        REGLA 6:
-        Prioridad FastPass
-         */
+
 
         if(visitante.getTicket() instanceof TicketFastPass &&
                 permiteFastPass){
@@ -114,27 +95,19 @@ public class Atraccion implements Accesible {
             );
         }
 
-        /*
-        Registrar ingreso
-         */
+
 
         visitantesActuales++;
         contadorVisitantes++;
 
-        /*
-        REGLA 7:
-        Mantenimiento automático
-         */
+
 
         validarMantenimiento();
 
         return true;
     }
 
-    /*
-    REGLA:
-    Mantenimiento preventivo
-     */
+
 
     public void validarMantenimiento(){
 
@@ -147,10 +120,7 @@ public class Atraccion implements Accesible {
         }
     }
 
-    /*
-    REGLA:
-    Cierre por clima
-     */
+
 
     public void cerrarPorClima(){
 
@@ -164,10 +134,7 @@ public class Atraccion implements Accesible {
         }
     }
 
-    /*
-    REGLA:
-    Reabrir atracción
-     */
+
 
     public void abrirAtraccion(){
 
@@ -176,10 +143,7 @@ public class Atraccion implements Accesible {
         motivoCierre = "";
     }
 
-    /*
-    REGLA:
-    Liberar visitantes después del ciclo
-     */
+
 
     public void finalizarCiclo(){
 
