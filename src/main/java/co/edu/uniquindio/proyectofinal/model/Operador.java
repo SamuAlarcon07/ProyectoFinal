@@ -6,9 +6,9 @@ public class Operador extends Empleado {
     private Zona zonaAsignada;
 
     public Operador(String nombre, String documento,
-                    int edad, String idEmpleado) {
+                    int edad, String idEmpleado,double sueldo) {
 
-        super(nombre, documento, edad, idEmpleado);
+        super(nombre, documento, edad, idEmpleado,sueldo);
     }
 
     public void registrarRevision(Atraccion atraccion){
