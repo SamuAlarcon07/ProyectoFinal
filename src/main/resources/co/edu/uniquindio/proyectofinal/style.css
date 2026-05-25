@@ -1,0 +1,9 @@
+.button{
+    -fx-background-color: #1e90ff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.text-field, .password-field{
+    -fx-background-radius: 10;
+}
