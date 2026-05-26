@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.AtraccionViewController">
+
+    <children>
+
+        <!-- SIDEBAR -->
+        <VBox layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="250.0"
+              prefHeight="720.0"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio"
+                        styleClass="menu-button"
+                        onAction="#abrirMenu"/>
+
+                <Button text="🎡 Atracciones"
+                        styleClass="menu-button-selected"/>
+
+                <Button text="👥 Visitantes"
+                        styleClass="menu-button"
+                        onAction="#abrirVisitantes"/>
+
+                <Button text="🎟 Tickets"
+                        styleClass="menu-button"
+                        onAction="#abrirTickets"/>
+
+                <Button text="📊 Reportes"
+                        styleClass="menu-button"
+                        onAction="#abrirReportes"/>
+
+                <Button text="🚪 Cerrar sesión"
+                        styleClass="logout-button"
+                        onAction="#cerrarSesion"/>
+
+            </children>
+
+        </VBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <AnchorPane layoutX="250.0"
+                    prefWidth="950.0"
+                    prefHeight="720.0"
+                    styleClass="main-pane">
+
+            <children>
+
+                <!-- TITULOS -->
+                <Label layoutX="40"
+                       layoutY="30"
+                       text="Gestión de Atracciones"
+                       styleClass="title-label"/>
+
+                <Label layoutX="40"
+                       layoutY="75"
+                       text="Administra las atracciones del parque"
+                       styleClass="subtitle-label"/>
+
+                <!-- FORMULARIO -->
+                <VBox layoutX="40"
+                      layoutY="130"
+                      prefWidth="280"
+                      spacing="15"
+                      styleClass="form-panel">
+
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+
+                    <children>
+
+                        <Label text="Nueva Atracción"
+                               styleClass="form-title"/>
+
+                        <TextField fx:id="txtNombre"
+                                   promptText="Nombre"/>
+
+                        <TextField fx:id="txtCapacidad"
+                                   promptText="Capacidad"/>
+
+                        <TextField fx:id="txtEdadMinima"
+                                   promptText="Edad mínima"/>
+
+                        <ComboBox fx:id="cbTipo"
+                                  promptText="Tipo de atracción"/>
+
+                        <ComboBox fx:id="cbEstado"
+                                  promptText="Estado"/>
+
+                        <!-- BOTONES -->
+                        <HBox spacing="10">
+
+                            <children>
+
+                                <Button text="Agregar"
+                                        onAction="#agregarAtraccion"
+                                        styleClass="btn-add"/>
+
+                                <Button text="Limpiar"
+                                        onAction="#limpiarCampos"
+                                        styleClass="btn-clear"/>
+
+                            </children>
+
+                        </HBox>
+
+                        <HBox spacing="10">
+
+                            <children>
+
+                                <Button text="Editar"
+                                        onAction="#editarAtraccion"
+                                        styleClass="btn-edit"/>
+
+                                <Button text="Eliminar"
+                                        onAction="#eliminarAtraccion"
+                                        styleClass="btn-delete"/>
+
+                            </children>
+
+                        </HBox>
+
+                    </children>
+
+                </VBox>
+
+                <!-- TABLA -->
+                <VBox layoutX="360"
+                      layoutY="130"
+                      prefWidth="550"
+                      prefHeight="500"
+                      spacing="15"
+                      styleClass="table-panel">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <Label text="Lista de Atracciones"
+                               styleClass="table-title"/>
+
+                        <TableView fx:id="tableAtracciones"
+                                   prefHeight="430">
+
+                            <columns>
+
+                                <TableColumn fx:id="colNombre"
+                                             prefWidth="160"
+                                             text="Nombre"/>
+
+                                <TableColumn fx:id="colCapacidad"
+                                             prefWidth="100"
+                                             text="Capacidad"/>
+
+                                <TableColumn fx:id="colTipo"
+                                             prefWidth="140"
+                                             text="Tipo"/>
+
+                                <TableColumn fx:id="colEstado"
+                                             prefWidth="140"
+                                             text="Estado"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </children>
+
+                </VBox>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

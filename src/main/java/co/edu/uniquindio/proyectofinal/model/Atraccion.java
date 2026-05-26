@@ -25,55 +25,68 @@ public class Atraccion implements Accesible {
 
     private String motivoCierre;
 
-
-    public Atraccion(String id,
-                     String nombre,
-                     TipoAtraccion tipo,
+    public Atraccion(String nombre,
                      int capacidadMaxima,
-                     double alturaMinima,
                      int edadMinima,
-                     double costoAdicional,
-                     boolean permiteFastPass) {
+                     TipoAtraccion tipo,
+                     EstadoAtraccion estado) {
 
-        this.id = id;
         this.nombre = nombre;
-        this.tipo = tipo;
         this.capacidadMaxima = capacidadMaxima;
-        this.alturaMinima = alturaMinima;
         this.edadMinima = edadMinima;
-        this.costoAdicional = costoAdicional;
-        this.permiteFastPass = permiteFastPass;
+        this.tipo = tipo;
+        this.estado = estado;
 
-        estado = EstadoAtraccion.ACTIVA;
+        this.id = "";
+        this.alturaMinima = 0;
+        this.costoAdicional = 0;
+        this.permiteFastPass = false;
     }
+
 
     @Override
     public boolean permitirIngreso(Visitante visitante){
 
-
+        /*
+        REGLA 1:
+        La atracción debe estar activa
+         */
 
         if(estado != EstadoAtraccion.ACTIVA){
             return false;
         }
 
+        /*
+        REGLA 2:
+        Validar edad mínima
+         */
 
         if(visitante.getEdad() < edadMinima){
             return false;
         }
 
-
+        /*
+        REGLA 3:
+        Validar altura mínima
+         */
 
         if(visitante.getEstatura() < alturaMinima){
             return false;
         }
 
-
+        /*
+        REGLA 4:
+        Validar capacidad máxima
+         */
 
         if(visitantesActuales >= capacidadMaxima){
             return false;
         }
 
-
+        /*
+        REGLA 5:
+        Validar pago adicional
+         */
 
         if(costoAdicional > 0 &&
                 visitante.getTicket() instanceof TicketGeneral){
@@ -86,7 +99,10 @@ public class Atraccion implements Accesible {
             }
         }
 
-
+        /*
+        REGLA 6:
+        Prioridad FastPass
+         */
 
         if(visitante.getTicket() instanceof TicketFastPass &&
                 permiteFastPass){
@@ -96,19 +112,27 @@ public class Atraccion implements Accesible {
             );
         }
 
-
+        /*
+        Registrar ingreso
+         */
 
         visitantesActuales++;
         contadorVisitantes++;
 
-
+        /*
+        REGLA 7:
+        Mantenimiento automático
+         */
 
         validarMantenimiento();
 
         return true;
     }
 
-
+    /*
+    REGLA:
+    Mantenimiento preventivo
+     */
 
     public void validarMantenimiento(){
 
@@ -121,7 +145,10 @@ public class Atraccion implements Accesible {
         }
     }
 
-
+    /*
+    REGLA:
+    Cierre por clima
+     */
 
     public void cerrarPorClima(){
 
@@ -135,7 +162,10 @@ public class Atraccion implements Accesible {
         }
     }
 
-
+    /*
+    REGLA:
+    Reabrir atracción
+     */
 
     public void abrirAtraccion(){
 
@@ -144,7 +174,10 @@ public class Atraccion implements Accesible {
         motivoCierre = "";
     }
 
-
+    /*
+    REGLA:
+    Liberar visitantes después del ciclo
+     */
 
     public void finalizarCiclo(){
 
@@ -218,4 +251,21 @@ public class Atraccion implements Accesible {
     public boolean isPermiteFastPass() {
         return permiteFastPass;
     }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setCapacidadMaxima(int capacidadMaxima) {
+        this.capacidadMaxima = capacidadMaxima;
+    }
+
+    public void setEdadMinima(int edadMinima) {
+        this.edadMinima = edadMinima;
+    }
+
+    public void setTipo(TipoAtraccion tipo) {
+        this.tipo = tipo;
+    }
+
 }

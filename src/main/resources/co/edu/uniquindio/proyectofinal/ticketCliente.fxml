@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.TicketClienteViewController">
+
+    <children>
+
+        <!-- SIDEBAR -->
+        <VBox prefWidth="250"
+              prefHeight="720"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio"
+                        styleClass="menu-button"
+                        onAction="#volverMenu"/>
+
+                <Button text="🎡 Atracciones"
+                        styleClass="menu-button"
+                        onAction="#abrirAtracciones"/>
+
+                <Button text="🗺 Mapa"
+                        styleClass="menu-button"
+                        onAction="#abrirMapa"/>
+
+                <Button text="🎟 Comprar Tickets"
+                        styleClass="menu-button-selected"
+                        onAction="#abrirTickets"/>
+
+                <Button text="🎫 Mis Tickets"
+                        styleClass="menu-button"
+                        onAction="#abrirMisTickets"/>
+
+                <Button text="👤 Perfil"
+                        styleClass="menu-button"
+                        onAction="#abrirPerfil"/>
+
+                <Button text="🚪 Cerrar sesión"
+                        styleClass="logout-button"
+                        onAction="#cerrarSesion"/>
+
+            </children>
+
+        </VBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <AnchorPane layoutX="250"
+                    prefWidth="950"
+                    prefHeight="720"
+                    style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);">
+
+            <children>
+
+                <!-- TITULOS -->
+                <Label layoutX="50"
+                       layoutY="40"
+                       text="🎟 Compra tus Tickets"
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 36px;
+                              -fx-font-weight: bold;"/>
+
+                <Label layoutX="50"
+                       layoutY="90"
+                       text="Selecciona la experiencia perfecta para tu visita"
+                       style="-fx-text-fill: #cbd5e1;
+                              -fx-font-size: 18px;"/>
+
+                <!-- SCROLL -->
+                <ScrollPane layoutX="40"
+                            layoutY="140"
+                            prefWidth="860"
+                            prefHeight="430"
+                            fitToWidth="true"
+                            style="-fx-background: transparent;
+                                   -fx-background-color: transparent;">
+
+                    <content>
+
+                        <FlowPane hgap="25"
+                                  vgap="25"
+                                  prefWidth="820">
+
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <!-- TICKET BASICO -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="ticket-card">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="130"
+                                               preserveRatio="false"
+                                               smooth="true"
+                                               style="-fx-background-radius: 20;">
+
+                                        <image>
+                                            <Image url="@images/ticketBasico.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="🎫 Ticket Básico"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Acceso general al parque por 1 día."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Label text="\$50.000"
+                                           style="-fx-text-fill: #38bdf8;
+                                                  -fx-font-size: 28px;
+                                                  -fx-font-weight: bold;"/>
+
+
+                                    <Button text="+"
+                                            onAction="#agregarBasico"
+                                            style="-fx-background-color: #38bdf8;
+               -fx-text-fill: white;
+               -fx-font-size: 18px;
+               -fx-background-radius: 50;
+               -fx-min-width: 35;
+               -fx-min-height: 35;" />
+
+                                </children>
+
+                            </VBox>
+
+                            <!-- VIP -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="ticket-card-vip">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="130"
+                                               preserveRatio="false"
+                                               smooth="true"
+                                               style="-fx-background-radius: 20;">
+
+                                        <image>
+                                            <Image url="@images/ticketVIP.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="⭐ Ticket VIP"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Incluye filas rápidas y zonas premium."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Label text="\$120.000"
+                                           style="-fx-text-fill: gold;
+                                                  -fx-font-size: 28px;
+                                                  -fx-font-weight: bold;"/>
+
+
+
+                                    <Button text="+"
+                                            onAction="#agregarVIP"
+                                            style="-fx-background-color: gold;
+               -fx-text-fill: black;
+               -fx-font-size: 18px;
+               -fx-background-radius: 50;
+               -fx-min-width: 35;
+               -fx-min-height: 35;" />
+
+                                </children>
+
+                            </VBox>
+
+                            <!-- FAMILIAR -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="ticket-card-family">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="130"
+                                               preserveRatio="false"
+                                               smooth="true"
+                                               style="-fx-background-radius: 20;">
+
+                                        <image>
+                                            <Image url="@images/ticketFamiliar.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="👨‍👩‍👧 Ticket Familiar"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Entrada para 4 personas con descuento."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Label text="\$180.000"
+                                           style="-fx-text-fill: #00ff99;
+                                                  -fx-font-size: 28px;
+                                                  -fx-font-weight: bold;"/>
+
+
+                                    <Button text="+"
+                                            onAction="#agregarFamiliar"
+                                            style="-fx-background-color: #00ff99;
+               -fx-text-fill: black;
+               -fx-font-size: 18px;
+               -fx-background-radius: 50;
+               -fx-min-width: 35;
+               -fx-min-height: 35;" />
+
+                                </children>
+
+                            </VBox>
+
+                        </FlowPane>
+
+                    </content>
+
+                </ScrollPane>
+
+                <!-- RESUMEN -->
+
+                <!-- CARRITO REAL -->
+                <VBox layoutX="50"
+                      layoutY="560"
+                      spacing="12"
+                      prefWidth="860"
+                      style="-fx-background-color: rgba(255,255,255,0.06);
+             -fx-background-radius: 20;
+             -fx-padding: 20;">
+
+                    <children>
+
+                        <Label text="🧾 Carrito de compras"
+                               style="-fx-text-fill: white;
+                      -fx-font-size: 24px;
+                      -fx-font-weight: bold;"/>
+
+                        <!-- TABLEVIEW -->
+                        <TableView fx:id="tablaCarrito"
+                                   prefHeight="180"
+                                   prefWidth="820">
+
+                            <columns>
+
+                                <TableColumn fx:id="colTipo" text="Ticket" prefWidth="200"/>
+                                <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="120"/>
+                                <TableColumn fx:id="colPrecio" text="Precio Unitario" prefWidth="200"/>
+                                <TableColumn fx:id="colTotal" text="Total" prefWidth="200"/>
+
+                            </columns>
+
+                        </TableView>
+
+                        <HBox spacing="20">
+
+                            <children>
+
+                                <ComboBox fx:id="comboPago"
+                                          prefWidth="200"
+                                          promptText="Método de pago"/>
+
+                                <Label fx:id="labelTotal"
+                                       text="Total: $0"
+                                       style="-fx-text-fill: #38bdf8;
+                              -fx-font-size: 18px;
+                              -fx-font-weight: bold;"/>
+
+                                <Button text="🗑 Eliminar seleccionado"
+                                        onAction="#eliminarSeleccionado"
+                                        style="-fx-background-color: #ef4444;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 10;"/>
+
+                                <Button text="✅ Confirmar compra"
+                                        onAction="#confirmarCompra"
+                                        style="-fx-background-color: #38bdf8;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;"/>
+
+                            </children>
+
+                        </HBox>
+
+                    </children>
+
+                </VBox>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

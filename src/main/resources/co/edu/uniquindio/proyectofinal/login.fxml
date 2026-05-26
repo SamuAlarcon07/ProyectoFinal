@@ -1,37 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
 
-<AnchorPane prefHeight="400.0"
-            prefWidth="600.0"
-            xmlns="http://javafx.com/javafx/17"
+<AnchorPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="co.edu.uniquindio.proyectofinal.viewController.LoginViewController">
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.LoginViewController"
+            stylesheets="@style.css"
+            prefWidth="1200"
+            prefHeight="720">
 
     <children>
 
-        <Label layoutX="190"
-               layoutY="40"
-               text="TECH PARK UQ"
-               style="-fx-font-size: 26px; -fx-font-weight: bold;" />
+        <!-- FONDO -->
+        <StackPane prefWidth="1200" prefHeight="720"
+                   styleClass="login-background">
 
-        <TextField fx:id="txtUsuario"
-                   layoutX="180"
-                   layoutY="140"
-                   prefWidth="240"
-                   promptText="Usuario"/>
+            <Pane styleClass="login-glow-layer"/>
 
-        <PasswordField fx:id="txtPassword"
-                       layoutX="180"
-                       layoutY="200"
-                       prefWidth="240"
-                       promptText="Contraseña"/>
+            <!-- CARD -->
+            <VBox fx:id="cardLogin"
+                  spacing="18"
+                  alignment="CENTER"
+                  maxWidth="380"
+                  styleClass="login-card">
 
-        <Button layoutX="250"
-                layoutY="280"
-                text="Ingresar"
-                onAction="#ingresarSistema"/>
+                <padding>
+                    <Insets top="35" right="35" bottom="35" left="35"/>
+                </padding>
+
+                <!-- LOGO -->
+                <ImageView fx:id="logoImage"
+                           fitWidth="180"
+                           fitHeight="180"
+                           preserveRatio="true"/>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="login-title"/>
+
+                <Label fx:id="lblTitulo"
+                       text="Accede al sistema"
+                       styleClass="login-subtitle"/>
+
+                <!-- ================= LOGIN ================= -->
+                <VBox fx:id="loginPane" spacing="12">
+
+                    <TextField fx:id="txtUsuario"
+                               promptText="Usuario"
+                               styleClass="login-input"/>
+
+                    <PasswordField fx:id="txtPassword"
+                                   promptText="Contraseña"
+                                   styleClass="login-input"/>
+
+                    <Button text="Ingresar"
+                            onAction="#iniciarSesion"
+                            styleClass="login-button"/>
+
+                    <Label text="¿No tienes cuenta?"
+                           style="-fx-text-fill: white;"/>
+
+                    <!-- SOLO CAMBIA A REGISTRO -->
+                    <Button text="Crear cuenta"
+                            onAction="#mostrarRegistro"
+                            styleClass="register-button"/>
+
+                </VBox>
+
+                <!-- ================= REGISTER ================= -->
+                <VBox fx:id="registerPane"
+                      spacing="12"
+                      visible="false"
+                      managed="false">
+
+                    <TextField fx:id="txtNombre"
+                               promptText="Nombre"
+                               styleClass="login-input"/>
+
+                    <TextField fx:id="txtUsuarioRegistro"
+                               promptText="Usuario"
+                               styleClass="login-input"/>
+
+                    <TextField fx:id="txtCorreo"
+                               promptText="Correo"
+                               styleClass="login-input"/>
+
+                    <PasswordField fx:id="txtPasswordRegistro"
+                                   promptText="Contraseña"
+                                   styleClass="login-input"/>
+
+                    <PasswordField fx:id="txtConfirmarPassword"
+                                   promptText="Confirmar contraseña"
+                                   styleClass="login-input"/>
+
+                    <!-- REGISTRA -->
+                    <Button text="Crear cuenta"
+                            onAction="#registrarUsuario"
+                            styleClass="login-button"/>
+
+                    <!-- VUELVE AL LOGIN -->
+                    <Button text="Ya tengo cuenta"
+                            onAction="#mostrarLogin"
+                            styleClass="register-button"/>
+
+                </VBox>
+
+                <!-- MENSAJES -->
+                <Label fx:id="lblMensaje"
+                       styleClass="login-error"/>
+
+            </VBox>
+
+        </StackPane>
 
     </children>
 

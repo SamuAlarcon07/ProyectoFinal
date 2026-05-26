@@ -1,8 +1,10 @@
 package co.edu.uniquindio.proyectofinal.model;
 
+import co.edu.uniquindio.proyectofinal.model.interfaces.Notificable;
+
 import java.time.LocalDateTime;
 
-public class Notificacion {
+public class Notificacion implements Notificable{
 
     private String titulo;
     private String mensaje;
@@ -48,5 +50,13 @@ public class Notificacion {
 
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
+    }
+
+    @Override
+    public void enviarNotificacion() {
+
+        System.out.println(
+                titulo + ": " + mensaje
+        );
     }
 }

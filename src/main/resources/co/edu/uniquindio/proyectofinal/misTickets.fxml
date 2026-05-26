@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.MisTicketsViewController"
+            prefWidth="1200"
+            prefHeight="720"
+            stylesheets="@style.css">
+
+    <children>
+
+        <!-- SIDEBAR (IGUAL A LAS DEMÁS VISTAS) -->
+        <VBox prefWidth="250"
+              prefHeight="720"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio"
+                        styleClass="menu-button"
+                        onAction="#volverMenu"/>
+
+                <Button text="🎡 Atracciones"
+                        styleClass="menu-button"
+                        onAction="#abrirAtracciones"/>
+
+                <Button text="🗺 Mapa"
+                        styleClass="menu-button"
+                        onAction="#abrirMapa"/>
+
+                <Button text="🎟 Comprar Tickets"
+                        styleClass="menu-button"
+                        onAction="#abrirTickets"/>
+
+                <Button text="🎫 Mis Tickets"
+                        styleClass="menu-button-selected"/>
+
+                <Button text="👤 Perfil"
+                        styleClass="menu-button"
+                        onAction="#abrirPerfil"/>
+
+                <Button text="🚪 Cerrar sesión"
+                        styleClass="logout-button"
+                        onAction="#cerrarSesion"/>
+
+            </children>
+        </VBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <AnchorPane layoutX="250"
+                    prefWidth="950"
+                    prefHeight="720"
+                    styleClass="main-pane">
+
+            <children>
+
+                <!-- TITULO -->
+                <Label layoutX="50"
+                       layoutY="40"
+                       text="🎟 Mis Tickets"
+                       styleClass="title-label"/>
+
+                <Label layoutX="50"
+                       layoutY="90"
+                       text="Historial de compras realizadas"
+                       styleClass="subtitle-label"/>
+
+                <!-- TABLA -->
+                <TableView fx:id="tablaMisTickets"
+                           layoutX="50"
+                           layoutY="150"
+                           prefWidth="860"
+                           prefHeight="450">
+
+                    <columns>
+
+                        <TableColumn fx:id="colTipo" text="Ticket" prefWidth="200"/>
+                        <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="120"/>
+                        <TableColumn fx:id="colTotal" text="Total" prefWidth="180"/>
+                        <TableColumn fx:id="colMetodo" text="Pago" prefWidth="180"/>
+                        <TableColumn fx:id="colFecha" text="Fecha" prefWidth="180"/>
+
+                    </columns>
+
+                </TableView>
+
+                <!-- BOTONES -->
+                <HBox layoutX="50"
+                      layoutY="620"
+                      spacing="20">
+
+                    <children>
+
+                        <Button text="🗑 Eliminar"
+                                onAction="#eliminarTicket"
+                                style="-fx-background-color: #ef4444;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 10;
+                                       -fx-padding: 10 20;"/>
+
+                        <Button text="⬇ Descargar"
+                                onAction="#descargarTicket"
+                                style="-fx-background-color: #38bdf8;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 10;
+                                       -fx-padding: 10 20;"/>
+
+                    </children>
+
+                </HBox>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

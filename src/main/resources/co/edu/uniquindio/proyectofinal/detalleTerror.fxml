@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.DetalleAtraccionViewController">
+
+    <children>
+
+        <AnchorPane prefWidth="1200"
+                    prefHeight="720"
+                    style="-fx-background-color: linear-gradient(to bottom right, #1a0f1f, #0f172a);">
+
+            <children>
+
+                <VBox layoutX="220"
+                      layoutY="40"
+                      prefWidth="760"
+                      spacing="20"
+                      alignment="TOP_CENTER"
+                      style="-fx-background-color: rgba(255,255,255,0.05);
+                             -fx-background-radius: 25;
+                             -fx-padding: 30;">
+
+                    <children>
+
+                        <Label text="👻 Casa del Terror"
+                               style="-fx-font-size: 34px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;"/>
+
+                        <ImageView fitWidth="680"
+                                   fitHeight="360"
+                                   preserveRatio="false">
+
+                            <image>
+                                <Image url="@images/terror.jpg"/>
+                            </image>
+
+                        </ImageView>
+
+                        <VBox spacing="12">
+
+                            <children>
+
+                                <Label text="😱 Tipo: Experiencia extrema"
+                                       style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+
+                                <Label text="👥 Capacidad máxima: 15 personas"
+                                       style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+
+                                <Label text="🔞 Edad mínima: 12 años"
+                                       style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+
+                                <Label text="💀 Ambientación oscura y efectos especiales"
+                                       style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+
+                                <Label text="🟠 Estado: MANTENIMIENTO"
+                                       style="-fx-text-fill: orange;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"/>
+
+                                <Label text="Atrévete a recorrer los pasillos más aterradores del parque."
+                                       wrapText="true"
+                                       style="-fx-text-fill: #d1d5db;
+                                              -fx-font-size: 17px;"/>
+
+                            </children>
+
+                        </VBox>
+
+                        <Button text="⬅ Volver"
+                                onAction="#volver"
+                                style="-fx-background-color: #a855f7;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 16px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 15;
+                                       -fx-padding: 12 25 12 25;
+                                       -fx-cursor: hand;"/>
+
+                    </children>
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                </VBox>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

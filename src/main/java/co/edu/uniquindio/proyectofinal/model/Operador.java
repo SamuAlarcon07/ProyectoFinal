@@ -1,4 +1,3 @@
-
 package co.edu.uniquindio.proyectofinal.model;
 
 public class Operador extends Empleado {
@@ -6,9 +5,9 @@ public class Operador extends Empleado {
     private Zona zonaAsignada;
 
     public Operador(String nombre, String documento,
-                    int edad, String idEmpleado,double sueldo) {
+                    int edad, String idEmpleado) {
 
-        super(nombre, documento, edad, idEmpleado,sueldo);
+        super(nombre, documento, edad, idEmpleado);
     }
 
     public void registrarRevision(Atraccion atraccion){

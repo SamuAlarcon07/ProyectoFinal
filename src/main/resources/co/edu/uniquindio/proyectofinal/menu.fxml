@@ -10,7 +10,7 @@
 <AnchorPane prefHeight="720.0"
             prefWidth="1200.0"
             stylesheets="@style.css"
-            xmlns="http://javafx.com/javafx/21"
+            xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="co.edu.uniquindio.proyectofinal.viewController.MenuViewController">
 
@@ -30,6 +30,7 @@
 
             <children>
 
+
                 <Label text="TECH PARK UQ"
                        styleClass="logo-label"/>
 
@@ -37,22 +38,27 @@
                         styleClass="menu-button"/>
 
                 <Button text="🎡 Atracciones"
-                        styleClass="menu-button"/>
+                        styleClass="menu-button-selected"
+                        onAction="#abrirAtracciones"/>
 
                 <Button text="👥 Visitantes"
-                        styleClass="menu-button"/>
+                        styleClass="menu-button"
+                        onAction="#abrirVisitantes"/>
 
                 <Button text="🎟 Tickets"
-                        styleClass="menu-button"/>
+                        styleClass="menu-button"
+                        onAction="#abrirTickets"/>
 
                 <Button text="📊 Reportes"
-                        styleClass="menu-button"/>
+                        styleClass="menu-button"
+                        onAction="#abrirReportes"/>
 
                 <Button text="⚙ Configuración"
                         styleClass="menu-button"/>
 
                 <Button text="🚪 Cerrar sesión"
-                        styleClass="logout-button"/>
+                        styleClass="logout-button"
+                        onAction="#cerrarSesion"/>
 
             </children>
         </VBox>
@@ -108,7 +114,6 @@
                                 <Button text="➜"
                                         styleClass="card-button"
                                         onAction="#abrirAtracciones"/>
-
                             </children>
                         </VBox>
 
@@ -135,7 +140,8 @@
                                        styleClass="card-description"/>
 
                                 <Button text="➜"
-                                        styleClass="card-button"/>
+                                        styleClass="card-button"
+                                        onAction="#abrirVisitantes"/>
                             </children>
                         </VBox>
 
@@ -162,7 +168,8 @@
                                        styleClass="card-description"/>
 
                                 <Button text="➜"
-                                        styleClass="card-button"/>
+                                        styleClass="card-button"
+                                        onAction="#abrirTickets"/>
                             </children>
                         </VBox>
 
@@ -189,7 +196,8 @@
                                        styleClass="card-description"/>
 
                                 <Button text="➜"
-                                        styleClass="card-button"/>
+                                        styleClass="card-button"
+                                        onAction="#cerrarSesion"/>
                             </children>
                         </VBox>
 

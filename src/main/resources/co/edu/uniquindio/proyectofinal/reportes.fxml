@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.ReporteViewController">
+
+    <children>
+
+        <!-- SIDEBAR -->
+        <VBox prefWidth="250"
+              prefHeight="720"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ" styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio" styleClass="menu-button" onAction="#abrirMenu"/>
+                <Button text="🎡 Atracciones" styleClass="menu-button" onAction="#abrirAtracciones"/>
+                <Button text="👥 Visitantes" styleClass="menu-button" onAction="#abrirVisitantes"/>
+                <Button text="🎟 Tickets" styleClass="menu-button" onAction="#abrirTickets"/>
+                <Button text="📊 Reportes" styleClass="menu-button-selected"/>
+                <Button text="🚪 Cerrar sesión" styleClass="logout-button" onAction="#cerrarSesion"/>
+
+            </children>
+        </VBox>
+
+        <!-- CONTENIDO -->
+        <AnchorPane layoutX="250" prefWidth="950" prefHeight="720" styleClass="main-pane">
+
+            <children>
+
+                <Label layoutX="40" layoutY="30"
+                       text="Reportes del Sistema"
+                       styleClass="title-label"/>
+
+                <!-- CARDS -->
+
+                <VBox layoutX="40" layoutY="120" spacing="20">
+
+                    <Label fx:id="lblTotalVisitantes"
+                           text="Total visitantes: 0"
+                           styleClass="table-title"/>
+
+                    <Label fx:id="lblTotalTickets"
+                           text="Total tickets: 0"
+                           styleClass="table-title"/>
+
+                    <Label fx:id="lblIngresos"
+                           text="Ingresos totales: $0"
+                           styleClass="table-title"/>
+
+                    <Label fx:id="lblGeneral"
+                           text="Tickets General: 0"
+                           styleClass="table-title"/>
+
+                    <Label fx:id="lblFastPass"
+                           text="Tickets FastPass: 0"
+                           styleClass="table-title"/>
+
+                    <Label fx:id="lblFamiliar"
+                           text="Tickets Familiar: 0"
+                           styleClass="table-title"/>
+
+                </VBox>
+
+                <Button layoutX="40"
+                        layoutY="500"
+                        text="Actualizar Reportes"
+                        styleClass="btn-add"
+                        onAction="#actualizar"/>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

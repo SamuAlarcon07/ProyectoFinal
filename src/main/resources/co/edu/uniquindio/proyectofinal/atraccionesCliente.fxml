@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- PANEL PRINCIPAL -->
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.AtraccionClienteViewController">
+
+    <children>
+
+        <!-- SIDEBAR -->
+        <VBox prefWidth="250.0"
+              prefHeight="720.0"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio"
+                        styleClass="menu-button"
+                        onAction="#volverMenu"/>
+
+                <Button text="🎡 Atracciones"
+                        styleClass="menu-button-selected"
+                        onAction="#volverMenu"/>
+
+                <Button text="🗺 Mapa"
+                        styleClass="menu-button"
+                        onAction="#abrirMapa"/>
+
+                <Button text="🎟 Comprar Tickets"
+                        styleClass="menu-button"
+                        onAction="#abrirTickets"/>
+
+                <Button text="🎫 Mis Tickets"
+                        styleClass="menu-button"
+                        onAction="#abrirMisTickets"/>
+
+                <Button text="👤 Perfil"
+                        styleClass="menu-button"
+                        onAction="#abrirPerfil"/>
+
+                <Button text="🚪 Cerrar sesión"
+                        styleClass="logout-button"
+                        onAction="#cerrarSesion"/>
+
+            </children>
+        </VBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <AnchorPane layoutX="250.0"
+                    prefWidth="950.0"
+                    prefHeight="720.0"
+                    styleClass="main-pane">
+
+            <children>
+
+                <!-- TITULO -->
+                <Label layoutX="50"
+                       layoutY="40"
+                       text="Atracciones del Parque"
+                       styleClass="title-label"/>
+
+                <Label layoutX="50"
+                       layoutY="90"
+                       text="Explora todas las experiencias disponibles"
+                       styleClass="subtitle-label"/>
+
+                <!-- SCROLL -->
+                <!-- SCROLL -->
+                <ScrollPane layoutX="40"
+                            layoutY="150"
+                            prefWidth="860"
+                            prefHeight="520"
+                            fitToWidth="true"
+                            pannable="true"
+                            style="-fx-background: transparent;
+                   -fx-background-color: transparent;">
+
+                    <content>
+
+                        <FlowPane hgap="25"
+                                  vgap="25"
+                                  prefWidth="820"
+                                  style="-fx-background-color: transparent;">
+
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+
+                            <!-- CARD 1 -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="card-blue">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="140"
+                                               preserveRatio="false">
+
+                                        <image>
+                                            <Image url="@images/montanaRusa.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="🎢 Montaña Rusa Extrema"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Tipo: Mecánica"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Edad mínima: 14 años"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Estado: ACTIVA"
+                                           style="-fx-text-fill: #00ff99;
+                                                  -fx-font-weight: bold;"/>
+
+                                    <Label text="La atracción más extrema del parque."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Button text="🎟 Ver detalles"
+                                            styleClass="card-button"
+                                            onAction="#verMontanaRusa"/>
+
+                                </children>
+                            </VBox>
+
+                            <!-- CARD 2 -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="card-purple">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="140">
+
+                                        <image>
+                                            <Image url="@images/rioSalvaje.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="🌊 Río Salvaje"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Tipo: Acuática"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Edad mínima: 10 años"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Estado: ACTIVA"
+                                           style="-fx-text-fill: #00ff99;
+                                                  -fx-font-weight: bold;"/>
+
+                                    <Label text="Prepárate para mojarte y vivir adrenalina."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Button text="🎟 Ver detalles"
+                                            styleClass="card-button"
+                                            onAction="#verRioSalvaje"/>
+
+                                </children>
+                            </VBox>
+
+                            <!-- CARD 3 -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="card-pink">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="140">
+
+                                        <image>
+                                            <Image url="@images/terror.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="👻 Casa del Terror"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Tipo: Extrema"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Edad mínima: 12 años"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Estado: MANTENIMIENTO"
+                                           style="-fx-text-fill: orange;
+                                                  -fx-font-weight: bold;"/>
+
+                                    <Label text="No apta para cardíacos."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Button text="🎟 Ver detalles"
+                                            styleClass="card-button"
+                                            onAction="#verCasaTerror"/>
+
+                                </children>
+                            </VBox>
+
+                            <!-- CARD 4 -->
+                            <VBox prefWidth="240"
+                                  prefHeight="360"
+                                  spacing="12"
+                                  styleClass="card-red">
+
+                                <padding>
+                                    <Insets top="15" right="15" bottom="15" left="15"/>
+                                </padding>
+
+                                <children>
+
+                                    <ImageView fitWidth="210"
+                                               fitHeight="140">
+
+                                        <image>
+                                            <Image url="@images/carrusel.jpg"/>
+                                        </image>
+
+                                    </ImageView>
+
+                                    <Label text="🎠 Carrusel Infantil"
+                                           styleClass="card-title"/>
+
+                                    <Label text="Tipo: Infantil"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Edad mínima: 4 años"
+                                           styleClass="card-description"/>
+
+                                    <Label text="Estado: ACTIVA"
+                                           style="-fx-text-fill: #00ff99;
+                                                  -fx-font-weight: bold;"/>
+
+                                    <Label text="Perfecta para los más pequeños."
+                                           wrapText="true"
+                                           styleClass="card-description"/>
+
+                                    <Button text="🎟 Ver detalles"
+                                            styleClass="card-button"
+                                            onAction="#verCarrusel"/>
+
+                                </children>
+                            </VBox>
+
+                        </FlowPane>
+
+                    </content>
+
+                </ScrollPane>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>
