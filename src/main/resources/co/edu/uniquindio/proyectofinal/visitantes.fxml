@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.VisitanteViewController">
+
+    <children>
+
+        <!-- SIDEBAR -->
+        <VBox layoutX="0.0"
+              layoutY="0.0"
+              prefWidth="250.0"
+              prefHeight="720.0"
+              spacing="20"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <children>
+
+                <Label text="TECH PARK UQ"
+                       styleClass="logo-label"/>
+
+                <Button text="🏠 Inicio"
+                        styleClass="menu-button"/>
+
+                <Button text="🎡 Atracciones"
+                        styleClass="menu-button"/>
+
+                <Button text="👥 Visitantes"
+                        styleClass="menu-button-selected"/>
+
+                <Button text="🎟 Tickets"
+                        styleClass="menu-button"/>
+
+                <Button text="📊 Reportes"
+                        styleClass="menu-button"/>
+
+                <Button text="🚪 Cerrar sesión"
+                        styleClass="logout-button"/>
+
+            </children>
+
+        </VBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <AnchorPane layoutX="250.0"
+                    prefWidth="950.0"
+                    prefHeight="720.0"
+                    styleClass="main-pane">
+
+            <children>
+
+                <!-- TITULO -->
+                <Label layoutX="40"
+                       layoutY="30"
+                       text="Gestión de Visitantes"
+                       styleClass="title-label"/>
+
+                <Label layoutX="40"
+                       layoutY="75"
+                       text="Administra la información de visitantes"
+                       styleClass="subtitle-label"/>
+
+                <!-- FORMULARIO -->
+                <VBox layoutX="40"
+                      layoutY="130"
+                      prefWidth="300"
+                      spacing="15"
+                      styleClass="form-panel">
+
+                    <padding>
+                        <Insets top="25" right="25" bottom="25" left="25"/>
+                    </padding>
+
+                    <children>
+
+                        <Label text="Nuevo Visitante"
+                               styleClass="form-title"/>
+
+                        <TextField fx:id="txtNombre"
+                                   promptText="Nombre completo"/>
+
+                        <TextField fx:id="txtDocumento"
+                                   promptText="Documento"/>
+
+                        <TextField fx:id="txtEdad"
+                                   promptText="Edad"/>
+
+                        <TextField fx:id="txtEstatura"
+                                   promptText="Estatura"/>
+
+                        <TextField fx:id="txtSaldo"
+                                   promptText="Saldo virtual"/>
+
+
+                        <!-- BOTONES -->
+                        <HBox spacing="10">
+
+                            <children>
+
+                                <Button text="Agregar"
+                                        styleClass="btn-add"
+                                        onAction="#agregarVisitante"/>
+
+                                <Button text="Limpiar"
+                                        styleClass="btn-clear"
+                                        onAction="#limpiarCampos"/>
+
+                            </children>
+
+                        </HBox>
+
+                        <HBox spacing="10">
+
+                            <children>
+
+                                <Button text="Editar"
+                                        styleClass="btn-edit"
+                                        onAction="#editarVisitante"/>
+
+                                <Button text="Eliminar"
+                                        styleClass="btn-delete"
+                                        onAction="#eliminarVisitante"/>
+
+                            </children>
+
+                        </HBox>
+
+                    </children>
+
+                </VBox>
+
+                <!-- TABLA -->
+                <VBox layoutX="380"
+                      layoutY="130"
+                      prefWidth="520"
+                      prefHeight="500"
+                      spacing="15"
+                      styleClass="table-panel">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <Label text="Lista de Visitantes"
+                               styleClass="table-title"/>
+
+                        <TableView fx:id="tableVisitantes"
+                                   prefHeight="430">
+
+                            <columns>
+
+                                <TableColumn fx:id="colNombre"
+                                             prefWidth="150"
+                                             text="Nombre"/>
+
+                                <TableColumn fx:id="colDocumento"
+                                             prefWidth="120"
+                                             text="Documento"/>
+
+                                <TableColumn fx:id="colEdad"
+                                             prefWidth="80"
+                                             text="Edad"/>
+
+                                <TableColumn fx:id="colEstatura"
+                                             prefWidth="120"
+                                             text="Estatura"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </children>
+
+                </VBox>
+
+            </children>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>
