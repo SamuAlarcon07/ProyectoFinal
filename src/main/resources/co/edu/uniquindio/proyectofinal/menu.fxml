@@ -106,7 +106,9 @@
                                        styleClass="card-description"/>
 
                                 <Button text="➜"
-                                        styleClass="card-button"/>
+                                        styleClass="card-button"
+                                        onAction="#abrirAtracciones"/>
+
                             </children>
                         </VBox>
 
