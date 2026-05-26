@@ -6,6 +6,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
 public class LoginViewController {
 
     @FXML
@@ -23,14 +28,7 @@ public class LoginViewController {
         if(usuario.equals("admin")
                 && password.equals("123")){
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setHeaderText(null);
-            alert.setContentText(
-                    "Bienvenido a TECH PARK UQ"
-            );
-
-            alert.show();
+            abrirVentana("/co/edu/uniquindio/proyectofinal/menu.fxml");
 
         }else{
 
@@ -44,4 +42,33 @@ public class LoginViewController {
             alert.show();
         }
     }
+
+    private void abrirVentana(String nombreArchivo){
+
+        try{
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(nombreArchivo)
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+
+            stage.setScene(new Scene(root));
+
+            stage.show();
+
+            Stage actual =
+                    (Stage) txtUsuario.getScene().getWindow();
+
+            actual.close();
+
+        }catch (Exception e){
+
+            e.printStackTrace();
+        }
+    }
+
+
 }
