@@ -15,7 +15,7 @@ public class AdministradorTest {
                         "123",
                         40,
                         "EMP1",
-                        3000000
+                        2000000
                 );
 
         assertEquals("Carlos", administrador.getNombre());
