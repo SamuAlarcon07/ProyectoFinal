@@ -17,22 +17,29 @@ public class Visitante extends Persona {
 
         this.estatura = estatura;
         this.saldoVirtual = saldoVirtual;
-        favoritas = new ArrayList<>();
+        this.favoritas = new ArrayList<>();
     }
 
-    public boolean pagar(double valor){
+    public boolean pagar(double valor) {
 
-        if(saldoVirtual >= valor){
+        if (saldoVirtual >= valor) {
             saldoVirtual -= valor;
             return true;
         }
-
         return false;
     }
 
-    public void agregarFavorita(Atraccion atraccion){
+    public void agregarFavorita(Atraccion atraccion) {
         favoritas.add(atraccion);
     }
+
+    // 🔥 IMPORTANTE PARA TABLEVIEW / COMBOBOX
+    @Override
+    public String toString() {
+        return getNombre();
+    }
+
+    // ================= GETTERS Y SETTERS =================
 
     public double getEstatura() {
         return estatura;
@@ -62,4 +69,3 @@ public class Visitante extends Persona {
         return favoritas;
     }
 }
-

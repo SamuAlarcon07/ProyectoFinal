@@ -1,5 +1,6 @@
 package co.edu.uniquindio.proyectofinal.viewController;
 
+import co.edu.uniquindio.proyectofinal.model.Rol;
 import co.edu.uniquindio.proyectofinal.model.Sesion;
 import co.edu.uniquindio.proyectofinal.model.Usuario;
 import javafx.animation.FadeTransition;
@@ -44,8 +45,8 @@ public class LoginViewController {
 
     // ================= USERS =================
     private final List<Usuario> usuarios = new ArrayList<>(List.of(
-            new Usuario("admin", "123", "Administrador", "admin@uq.com", "000", "ADMIN"),
-            new Usuario("cliente", "123", "Cliente", "cliente@uq.com", "111", "CLIENTE")
+            new Usuario("admin", "123", "Administrador", "admin@uq.com", "000", Rol.ADMIN),
+            new Usuario("cliente", "123", "Cliente", "cliente@uq.com", "111", Rol.VISITANTE)
     ));
 
     // ================= INIT =================
@@ -95,11 +96,19 @@ public class LoginViewController {
 
             Sesion.setUsuarioActual(encontrado);
 
-            abrirVentana(
-                    encontrado.getRol().equals("ADMIN")
-                            ? "/co/edu/uniquindio/proyectofinal/menu.fxml"
-                            : "/co/edu/uniquindio/proyectofinal/menuCliente.fxml"
-            );
+            // 🔥 CORRECCIÓN CLAVE: comparar enum correctamente
+            if (encontrado.getRol() == Rol.ADMIN) {
+
+                abrirVentana("/co/edu/uniquindio/proyectofinal/menu.fxml");
+
+            } else if (encontrado.getRol() == Rol.OPERADOR) {
+
+                abrirVentana("/co/edu/uniquindio/proyectofinal/menuOperador.fxml");
+
+            } else {
+
+                abrirVentana("/co/edu/uniquindio/proyectofinal/menuCliente.fxml");
+            }
 
         } else {
             lblMensaje.setText("❌ Credenciales incorrectas");
@@ -126,7 +135,7 @@ public class LoginViewController {
             return;
         }
 
-        usuarios.add(new Usuario(usuario, pass, nombre, correo, "000", "CLIENTE"));
+        usuarios.add(new Usuario(usuario, pass, nombre, correo, "000", Rol.VISITANTE));
 
         lblMensaje.setText("✅ Usuario registrado correctamente");
 

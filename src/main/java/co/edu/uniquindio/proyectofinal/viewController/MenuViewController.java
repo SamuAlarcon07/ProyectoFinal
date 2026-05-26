@@ -83,7 +83,7 @@ public class MenuViewController {
 
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
-                            "/co/edu/uniquindio/proyectofinal/tickets.fxml"
+                            "/co/edu/uniquindio/proyectofinal/ticket.fxml"
                     )
             );
 

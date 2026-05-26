@@ -1,10 +1,11 @@
 package co.edu.uniquindio.proyectofinal.viewController;
 
 import co.edu.uniquindio.proyectofinal.controller.AtraccionController;
+import co.edu.uniquindio.proyectofinal.controller.VisitanteController;
+import co.edu.uniquindio.proyectofinal.model.*;
 
-import co.edu.uniquindio.proyectofinal.model.Atraccion;
-import co.edu.uniquindio.proyectofinal.model.EstadoAtraccion;
-import co.edu.uniquindio.proyectofinal.model.TipoAtraccion;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,56 +16,154 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
 public class AtraccionViewController {
 
-    @FXML
-    private TextField txtNombre;
+    // ================= FORM =================
 
-    @FXML
-    private TextField txtCapacidad;
+    @FXML private TextField txtNombre;
+    @FXML private TextField txtCapacidad;
+    @FXML private TextField txtEdadMinima;
+    @FXML private TextField txtAlturaMinima;
+    @FXML private TextField txtCostoAdicional;
 
-    @FXML
-    private TextField txtEdadMinima;
+    @FXML private ComboBox<TipoAtraccion> cbTipo;
+    @FXML private ComboBox<EstadoAtraccion> cbEstado;
+    @FXML private ComboBox<Zona> cbZona;
 
-    @FXML
-    private ComboBox<TipoAtraccion> cbTipo;
+    // ================= VALIDACIÓN =================
 
-    @FXML
-    private ComboBox<EstadoAtraccion> cbEstado;
+    @FXML private ComboBox<Visitante> cbVisitantes;
+    @FXML private Label lblResultado;
 
-    @FXML
-    private TableView<Atraccion> tableAtracciones;
+    // ================= COLA VIRTUAL =================
 
-    @FXML
-    private TableColumn<Atraccion, String> colNombre;
+    @FXML private Label lblCola;
 
-    @FXML
-    private TableColumn<Atraccion, Integer> colCapacidad;
+    // ================= TABLA =================
 
-    @FXML
-    private TableColumn<Atraccion, String> colTipo;
+    @FXML private TableView<Atraccion> tableAtracciones;
 
-    @FXML
-    private TableColumn<Atraccion, String> colEstado;
+    @FXML private TableColumn<Atraccion, String> colNombre;
+    @FXML private TableColumn<Atraccion, Integer> colCapacidad;
+    @FXML private TableColumn<Atraccion, String> colTipo;
+    @FXML private TableColumn<Atraccion, String> colEstado;
+    @FXML private TableColumn<Atraccion, String> colZona;
 
-    private AtraccionController atraccionController =
+    // ================= CONTROLLERS =================
+
+    private final AtraccionController atraccionController =
             new AtraccionController();
+
+    private final VisitanteController visitanteController =
+            new VisitanteController();
 
     private Atraccion atraccionSeleccionada;
 
+    // ================= ZONAS =================
+
+    private final ObservableList<Zona> zonas =
+            FXCollections.observableArrayList(
+
+                    new Zona(
+                            "INF",
+                            "Zona Infantil",
+                            300
+                    ),
+
+                    new Zona(
+                            "ACU",
+                            "Zona Acuática",
+                            400
+                    ),
+
+                    new Zona(
+                            "EXT",
+                            "Zona Extrema",
+                            200
+                    ),
+
+                    new Zona(
+                            "FAM",
+                            "Zona Familiar",
+                            500
+                    )
+            );
+
+    // ================= INITIALIZE =================
+
     @FXML
-    public void initialize(){
+    public void initialize() {
 
-        cbTipo.getItems().addAll(
-                TipoAtraccion.values()
+        // COMBOBOX
+        cbTipo.getItems().addAll(TipoAtraccion.values());
+
+        cbEstado.getItems().addAll(EstadoAtraccion.values());
+
+        cbZona.setItems(zonas);
+
+        cbVisitantes.setItems(
+                visitanteController.getListaVisitantes()
         );
 
-        cbEstado.getItems().addAll(
-                EstadoAtraccion.values()
+        // MOSTRAR NOMBRE BONITO EN ZONA
+        cbZona.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Zona item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getNombre());
+                }
+            }
+        });
+
+        cbZona.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Zona item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText("Zona");
+                } else {
+                    setText(item.getNombre());
+                }
+            }
+        });
+
+        // MOSTRAR NOMBRE BONITO EN VISITANTES
+        cbVisitantes.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Visitante item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getNombre());
+                }
+            }
+        });
+
+        cbVisitantesCola.setItems(
+                visitanteController.getListaVisitantes()
         );
 
+        cbVisitantes.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Visitante item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText("Seleccionar visitante");
+                } else {
+                    setText(item.getNombre());
+                }
+            }
+        });
+
+        // COLUMNAS TABLA
         colNombre.setCellValueFactory(
                 new PropertyValueFactory<>("nombre")
         );
@@ -81,91 +180,138 @@ public class AtraccionViewController {
                 new PropertyValueFactory<>("estado")
         );
 
+        // ZONA EN TABLA
+        colZona.setCellValueFactory(cellData -> {
+
+            Zona zona = cellData.getValue().getZona();
+
+            if (zona != null) {
+                return new javafx.beans.property.SimpleStringProperty(
+                        zona.getNombre()
+                );
+            }
+
+            return new javafx.beans.property.SimpleStringProperty(
+                    "Sin zona"
+            );
+        });
+
+        // TABLA
         tableAtracciones.setItems(
                 atraccionController.getListaAtracciones()
         );
 
         seleccionarAtraccion();
-
-        System.out.println("TABLA CONFIGURADA");
     }
 
-    private void seleccionarAtraccion(){
+    // ================= SELECCIONAR =================
 
-        tableAtracciones
-                .getSelectionModel()
+    private void seleccionarAtraccion() {
+
+        tableAtracciones.getSelectionModel()
                 .selectedItemProperty()
-                .addListener(
+                .addListener((obs, oldVal, newValue) -> {
 
-                        (observable, oldValue, newValue) -> {
+                    atraccionSeleccionada = newValue;
 
-                            atraccionSeleccionada = newValue;
+                    if (newValue != null) {
 
-                            if(newValue != null){
+                        txtNombre.setText(
+                                newValue.getNombre()
+                        );
 
-                                txtNombre.setText(
-                                        newValue.getNombre()
-                                );
+                        txtCapacidad.setText(
+                                String.valueOf(
+                                        newValue.getCapacidadMaxima()
+                                )
+                        );
 
-                                txtCapacidad.setText(
-                                        String.valueOf(
-                                                newValue.getCapacidadMaxima()
-                                        )
-                                );
+                        txtEdadMinima.setText(
+                                String.valueOf(
+                                        newValue.getEdadMinima()
+                                )
+                        );
 
-                                txtEdadMinima.setText(
-                                        String.valueOf(
-                                                newValue.getEdadMinima()
-                                        )
-                                );
+                        txtAlturaMinima.setText(
+                                String.valueOf(
+                                        newValue.getAlturaMinima()
+                                )
+                        );
 
-                                cbTipo.setValue(
-                                        newValue.getTipo()
-                                );
+                        txtCostoAdicional.setText(
+                                String.valueOf(
+                                        newValue.getCostoAdicional()
+                                )
+                        );
 
-                                cbEstado.setValue(
-                                        newValue.getEstado()
-                                );
-                            }
-                        }
-                );
+                        cbTipo.setValue(
+                                newValue.getTipo()
+                        );
+
+                        cbEstado.setValue(
+                                newValue.getEstado()
+                        );
+
+                        cbZona.setValue(
+                                newValue.getZona()
+                        );
+                    }
+                });
     }
 
+    // ================= CRUD =================
 
     @FXML
-    void agregarAtraccion(){
+    void agregarAtraccion() {
 
-        Atraccion atraccion = new Atraccion(
-                txtNombre.getText(),
-                Integer.parseInt(txtCapacidad.getText()),
-                Integer.parseInt(txtEdadMinima.getText()),
-                cbTipo.getValue(),
-                cbEstado.getValue()
-        );
+        try {
 
-        atraccionController.agregarAtraccion(
-                atraccion
-        );
+            Atraccion a = new Atraccion(
+                    txtNombre.getText(),
+                    Integer.parseInt(txtCapacidad.getText()),
+                    Integer.parseInt(txtEdadMinima.getText()),
+                    cbTipo.getValue(),
+                    cbEstado.getValue()
+            );
+
+            a.setAlturaMinima(
+                    Double.parseDouble(
+                            txtAlturaMinima.getText()
+                    )
+            );
+
+            a.setCostoAdicional(
+                    Double.parseDouble(
+                            txtCostoAdicional.getText()
+                    )
+            );
+
+            a.setZona(
+                    cbZona.getValue()
+            );
+
+            atraccionController.agregarAtraccion(a);
+
+            limpiarCampos();
+
+        } catch (Exception e) {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText(
+                    "Completa correctamente los campos"
+            );
+
+            alert.showAndWait();
+        }
     }
 
     @FXML
-    void limpiarCampos(){
+    void editarAtraccion() {
 
-        txtNombre.clear();
-        txtCapacidad.clear();
-        txtEdadMinima.clear();
-
-        cbTipo.setValue(null);
-        cbEstado.setValue(null);
-
-        atraccionSeleccionada = null;
-
-        tableAtracciones.getSelectionModel().clearSelection();
-    }
-    @FXML
-    void editarAtraccion(){
-
-        if(atraccionSeleccionada != null){
+        if (atraccionSeleccionada != null) {
 
             atraccionSeleccionada.setNombre(
                     txtNombre.getText()
@@ -183,6 +329,18 @@ public class AtraccionViewController {
                     )
             );
 
+            atraccionSeleccionada.setAlturaMinima(
+                    Double.parseDouble(
+                            txtAlturaMinima.getText()
+                    )
+            );
+
+            atraccionSeleccionada.setCostoAdicional(
+                    Double.parseDouble(
+                            txtCostoAdicional.getText()
+                    )
+            );
+
             atraccionSeleccionada.setTipo(
                     cbTipo.getValue()
             );
@@ -191,20 +349,18 @@ public class AtraccionViewController {
                     cbEstado.getValue()
             );
 
+            atraccionSeleccionada.setZona(
+                    cbZona.getValue()
+            );
+
             tableAtracciones.refresh();
-
-            limpiarCampos();
-
-
         }
-
-
     }
 
     @FXML
-    void eliminarAtraccion(){
+    void eliminarAtraccion() {
 
-        if(atraccionSeleccionada != null){
+        if (atraccionSeleccionada != null) {
 
             atraccionController.eliminarAtraccion(
                     atraccionSeleccionada
@@ -213,153 +369,223 @@ public class AtraccionViewController {
     }
 
     @FXML
-    void abrirMenu(ActionEvent event){
+    void limpiarCampos() {
 
-        try{
+        txtNombre.clear();
+        txtCapacidad.clear();
+        txtEdadMinima.clear();
+        txtAlturaMinima.clear();
+        txtCostoAdicional.clear();
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/co/edu/uniquindio/proyectofinal/menu.fxml"
-                    )
+        cbTipo.setValue(null);
+        cbEstado.setValue(null);
+        cbZona.setValue(null);
+
+        tableAtracciones.getSelectionModel().clearSelection();
+
+        atraccionSeleccionada = null;
+    }
+
+    // ================= VALIDAR ACCESO =================
+
+    @FXML
+    void validarAcceso() {
+
+        Atraccion atraccion =
+                tableAtracciones.getSelectionModel()
+                        .getSelectedItem();
+
+        Visitante visitante =
+                cbVisitantes.getValue();
+
+        if (atraccion == null || visitante == null) {
+
+            lblResultado.setStyle(
+                    "-fx-text-fill: orange;" +
+                            "-fx-font-size: 15px;" +
+                            "-fx-font-weight: bold;"
             );
 
-            Parent root = loader.load();
+            lblResultado.setText(
+                    "⚠️ Selecciona atracción y visitante"
+            );
 
-            Stage stage = new Stage();
+            return;
+        }
 
-            stage.setScene(new Scene(root));
+        boolean permitido =
+                atraccion.puedeAcceder(visitante);
 
-            stage.show();
+        if (permitido) {
 
-            Stage actual =
-                    (Stage)((Node)event.getSource())
-                            .getScene()
-                            .getWindow();
+            lblResultado.setStyle(
+                    "-fx-text-fill: #00E676;" +
+                            "-fx-font-size: 15px;" +
+                            "-fx-font-weight: bold;"
+            );
 
-            actual.close();
+            lblResultado.setText(
+                    "✅ Acceso permitido"
+            );
 
-        }catch (Exception e){
+        } else {
 
-            e.printStackTrace();
+            lblResultado.setStyle(
+                    "-fx-text-fill: #FF5252;" +
+                            "-fx-font-size: 15px;" +
+                            "-fx-font-weight: bold;"
+            );
+
+            lblResultado.setText(
+                    "❌ Acceso denegado"
+            );
+        }
+    }
+
+    // ================= COLA VIRTUAL =================
+
+    @FXML
+    void ingresarCola() {
+
+        Atraccion atraccion =
+                tableAtracciones.getSelectionModel()
+                        .getSelectedItem();
+
+        Visitante visitante = cbVisitantesCola.getValue();
+
+        if (atraccion == null || visitante == null) {
+
+            lblCola.setText(
+                    "⚠️ Selecciona atracción y visitante"
+            );
+
+            return;
+        }
+
+        boolean agregado =
+                atraccion.agregarACola(visitante);
+
+        if (agregado) {
+
+            lblCola.setStyle(
+                    "-fx-text-fill: #00E676;" +
+                            "-fx-font-weight: bold;"
+            );
+
+            lblCola.setText(
+                    "✅ " + visitante.getNombre()
+                            + " entró a la cola. Espera: "
+                            + atraccion.getTiempoEspera()
+                            + " min"
+            );
+
+        } else {
+
+            lblCola.setStyle(
+                    "-fx-text-fill: #FF5252;" +
+                            "-fx-font-weight: bold;"
+            );
+
+            lblCola.setText(
+                    "❌ No cumple restricciones"
+            );
         }
     }
 
     @FXML
-    void abrirVisitantes(ActionEvent event){
+    private ComboBox<Visitante> cbVisitantesCola;
 
-        try{
+    @FXML
+    void llamarSiguiente() {
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/co/edu/uniquindio/proyectofinal/visitantes.fxml"
-                    )
+        Atraccion atraccion =
+                tableAtracciones.getSelectionModel()
+                        .getSelectedItem();
+
+        if (atraccion == null) {
+
+            lblCola.setText(
+                    "⚠️ Selecciona una atracción"
             );
 
-            Parent root = loader.load();
+            return;
+        }
 
-            Stage stage = new Stage();
+        Visitante siguiente =
+                atraccion.llamarSiguiente();
 
-            stage.setScene(new Scene(root));
+        if (siguiente == null) {
 
-            stage.show();
+            lblCola.setText(
+                    "No hay visitantes en cola"
+            );
 
-            Stage actual =
-                    (Stage)((Node)event.getSource())
-                            .getScene()
-                            .getWindow();
+        } else {
 
-            actual.close();
+            lblCola.setStyle(
+                    "-fx-text-fill: #00E676;" +
+                            "-fx-font-weight: bold;"
+            );
 
-        }catch (Exception e){
-
-            e.printStackTrace();
+            lblCola.setText(
+                    "🎢 Turno de: "
+                            + siguiente.getNombre()
+            );
         }
     }
 
+    // ================= SIDEBAR =================
+
     @FXML
-    void abrirTickets(ActionEvent event){
-
-        try{
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/co/edu/uniquindio/proyectofinal/tickets.fxml"
-                    )
-            );
-
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-
-            stage.setScene(new Scene(root));
-
-            stage.show();
-
-            Stage actual =
-                    (Stage)((Node)event.getSource())
-                            .getScene()
-                            .getWindow();
-
-            actual.close();
-
-        }catch (Exception e){
-
-            e.printStackTrace();
-        }
+    void abrirMenu(ActionEvent e) {
+        cambiar(e,
+                "/co/edu/uniquindio/proyectofinal/menu.fxml");
     }
 
     @FXML
-    void abrirReportes(ActionEvent event){
-
-        try{
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/co/edu/uniquindio/proyectofinal/reportes.fxml"
-                    )
-            );
-
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-
-            stage.setScene(new Scene(root));
-
-            stage.show();
-
-            Stage actual =
-                    (Stage)((Node)event.getSource())
-                            .getScene()
-                            .getWindow();
-
-            actual.close();
-
-        }catch (Exception e){
-
-            e.printStackTrace();
-        }
+    void abrirVisitantes(ActionEvent e) {
+        cambiar(e,
+                "/co/edu/uniquindio/proyectofinal/visitantes.fxml");
     }
 
     @FXML
-    public void cerrarSesion(ActionEvent event) {
+    void abrirTickets(ActionEvent e) {
+        cambiar(e,
+                "/co/edu/uniquindio/proyectofinal/tickets.fxml");
+    }
+
+    @FXML
+    void abrirReportes(ActionEvent e) {
+        cambiar(e,
+                "/co/edu/uniquindio/proyectofinal/reportes.fxml");
+    }
+
+    @FXML
+    void cerrarSesion(ActionEvent e) {
+        cambiar(e,
+                "/co/edu/uniquindio/proyectofinal/login.fxml");
+    }
+
+    // ================= CAMBIO VENTANA =================
+
+    private void cambiar(ActionEvent e, String fxml) {
 
         try {
 
             Parent root = FXMLLoader.load(
-                    getClass().getResource("/co/edu/uniquindio/proyectofinal/login.fxml")
+                    getClass().getResource(fxml)
             );
 
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
-                    .getScene()
-                    .getWindow();
+            Stage stage =
+                    (Stage) ((Node) e.getSource())
+                            .getScene()
+                            .getWindow();
 
-            Scene scene = new Scene(root);
-
-            stage.setScene(scene);
+            stage.setScene(new Scene(root));
             stage.show();
 
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
     }
 }

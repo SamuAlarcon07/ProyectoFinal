@@ -5,33 +5,32 @@ import java.util.List;
 
 public class Zona {
 
+    private String id;
     private String nombre;
     private int capacidadMaxima;
-    private int visitantesActuales;
 
     private List<Atraccion> atracciones;
-    private List<Operador> operadores;
 
-    public Zona(String nombre, int capacidadMaxima) {
+    public Zona(String id, String nombre, int capacidadMaxima) {
 
+        this.id = id;
         this.nombre = nombre;
         this.capacidadMaxima = capacidadMaxima;
 
         atracciones = new ArrayList<>();
-        operadores = new ArrayList<>();
     }
 
-    public boolean validarCapacidadZona(){
-
-        return visitantesActuales < capacidadMaxima;
-    }
+    // ================= MÉTODOS =================
 
     public void agregarAtraccion(Atraccion atraccion){
+
         atracciones.add(atraccion);
     }
 
-    public void agregarOperador(Operador operador){
-        operadores.add(operador);
+    // ================= GETTERS =================
+
+    public String getId() {
+        return id;
     }
 
     public String getNombre() {
@@ -46,7 +45,9 @@ public class Zona {
         return atracciones;
     }
 
-    public List<Operador> getOperadores() {
-        return operadores;
+    // 🔥 ESTO SOLUCIONA EL COMBOBOX
+    @Override
+    public String toString() {
+        return nombre;
     }
 }

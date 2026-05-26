@@ -26,7 +26,7 @@ public class PerfilViewController {
         if (u != null) {
             lblNombre.setText(u.getNombre());
             lblCorreo.setText(u.getCorreo());
-            lblTipo.setText(u.getRol());
+            lblTipo.setText(u.getRol().toString());
         }
     }
 

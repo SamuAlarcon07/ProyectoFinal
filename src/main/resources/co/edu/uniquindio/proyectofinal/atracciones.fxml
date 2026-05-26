@@ -101,11 +101,22 @@
                         <TextField fx:id="txtEdadMinima"
                                    promptText="Edad mínima"/>
 
+                        <!-- 🔥 NUEVAS RESTRICCIONES -->
+                        <TextField fx:id="txtAlturaMinima"
+                                   promptText="Altura mínima"/>
+
+                        <TextField fx:id="txtCostoAdicional"
+                                   promptText="Costo adicional"/>
+
                         <ComboBox fx:id="cbTipo"
                                   promptText="Tipo de atracción"/>
 
                         <ComboBox fx:id="cbEstado"
                                   promptText="Estado"/>
+
+                        <!-- 🔥 ZONA -->
+                        <ComboBox fx:id="cbZona"
+                                  promptText="Zona"/>
 
                         <!-- BOTONES -->
                         <HBox spacing="10">
@@ -148,7 +159,7 @@
                 <VBox layoutX="360"
                       layoutY="130"
                       prefWidth="550"
-                      prefHeight="500"
+                      prefHeight="320"
                       spacing="15"
                       styleClass="table-panel">
 
@@ -162,31 +173,116 @@
                                styleClass="table-title"/>
 
                         <TableView fx:id="tableAtracciones"
-                                   prefHeight="430">
+                                   prefHeight="250">
 
                             <columns>
 
                                 <TableColumn fx:id="colNombre"
-                                             prefWidth="160"
+                                             prefWidth="120"
                                              text="Nombre"/>
 
                                 <TableColumn fx:id="colCapacidad"
-                                             prefWidth="100"
+                                             prefWidth="80"
                                              text="Capacidad"/>
 
                                 <TableColumn fx:id="colTipo"
-                                             prefWidth="140"
+                                             prefWidth="110"
                                              text="Tipo"/>
 
                                 <TableColumn fx:id="colEstado"
-                                             prefWidth="140"
+                                             prefWidth="100"
                                              text="Estado"/>
+
+                                <!-- 🔥 ZONA -->
+                                <TableColumn fx:id="colZona"
+                                             prefWidth="100"
+                                             text="Zona"/>
 
                             </columns>
 
                         </TableView>
 
                     </children>
+
+                </VBox>
+
+                <!-- 🔥 VALIDAR RESTRICCIONES -->
+                <VBox layoutX="360"
+                      layoutY="480"
+                      prefWidth="550"
+                      spacing="12"
+                      styleClass="form-panel">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+
+                        <Label text="Validar Restricciones"
+                               styleClass="form-title"/>
+
+                        <ComboBox fx:id="cbVisitantes"
+                                  promptText="Seleccionar visitante"/>
+
+                        <Button text="Validar acceso"
+                                onAction="#validarAcceso"
+                                styleClass="btn-add"/>
+
+                        <Label fx:id="lblResultado"
+                               style="-fx-text-fill: white;
+                      -fx-font-size: 15px;
+                      -fx-font-weight: bold;"/>
+
+                    </children>
+
+                </VBox>
+
+                <!-- 🔥 COLA VIRTUAL -->
+                <VBox layoutX="650"
+                      layoutY="480"
+                      prefWidth="260"
+                      spacing="12"
+                      style="-fx-background-color: #1E1E2F;
+             -fx-background-radius: 15;
+             -fx-padding: 15;">
+
+                    <!-- TITULO -->
+                    <Label text="🎟 Cola Virtual"
+                           style="-fx-text-fill: white;
+                  -fx-font-size: 18px;
+                  -fx-font-weight: bold;"/>
+
+                    <!-- VISITANTES -->
+                    <ComboBox fx:id="cbVisitantesCola"
+                              promptText="Selecciona visitante"
+                              prefWidth="220"/>
+
+                    <!-- BOTONES -->
+                    <HBox spacing="10">
+
+                        <Button text="➕ Entrar"
+                                onAction="#ingresarCola"
+                                style="-fx-background-color: #00C853;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 10;"/>
+
+                        <Button text="🎢 Siguiente"
+                                onAction="#llamarSiguiente"
+                                style="-fx-background-color: #2962FF;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 10;"/>
+
+                    </HBox>
+
+                    <!-- RESULTADO -->
+                    <Label fx:id="lblCola"
+                           wrapText="true"
+                           style="-fx-text-fill: white;
+                  -fx-font-size: 14px;
+                  -fx-font-weight: bold;"/>
 
                 </VBox>
 

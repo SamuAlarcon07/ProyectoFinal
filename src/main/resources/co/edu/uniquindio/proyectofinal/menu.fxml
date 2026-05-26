@@ -35,10 +35,10 @@
                        styleClass="logo-label"/>
 
                 <Button text="🏠 Inicio"
-                        styleClass="menu-button"/>
+                        styleClass="menu-button-selected"/>
 
                 <Button text="🎡 Atracciones"
-                        styleClass="menu-button-selected"
+                        styleClass="menu-button"
                         onAction="#abrirAtracciones"/>
 
                 <Button text="👥 Visitantes"

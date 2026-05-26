@@ -1,17 +1,21 @@
 package co.edu.uniquindio.proyectofinal.controller;
 
 import co.edu.uniquindio.proyectofinal.model.Usuario;
+import co.edu.uniquindio.proyectofinal.model.Rol;
 
 public class PerfilController {
 
     private Usuario usuarioActual;
 
     public PerfilController() {
-        // usuario simulado (luego lo conectas a login real)
+
         usuarioActual = new Usuario(
+                "samuel",
+                "1234",
                 "Samuel",
                 "samuel@uq.com",
-                "3000000000"
+                "3000000000",
+                Rol.VISITANTE
         );
     }
 

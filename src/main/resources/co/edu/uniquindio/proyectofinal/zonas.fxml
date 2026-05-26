@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="co.edu.uniquindio.proyectofinal.viewController.ZonaViewController">
+
+    <Label text="Gestión de Zonas" style="-fx-font-size: 18px;"/>
+
+    <!-- FORMULARIO -->
+    <HBox spacing="10">
+        <TextField fx:id="txtId" promptText="ID"/>
+        <TextField fx:id="txtNombre" promptText="Nombre"/>
+        <TextField fx:id="txtCapacidad" promptText="Capacidad"/>
+        <Button text="Agregar" onAction="#agregarZona"/>
+        <Button text="Limpiar" onAction="#limpiarCampos"/>
+    </HBox>
+
+    <!-- TABLA -->
+    <TableView fx:id="tablaZonas" prefHeight="300">
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colNombre" text="Nombre"/>
+            <TableColumn fx:id="colCapacidad" text="Capacidad"/>
+        </columns>
+
+    </TableView>
+
+    <Button text="Eliminar seleccionada" onAction="#eliminarZona"/>
+
+</VBox>

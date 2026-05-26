@@ -4,24 +4,24 @@ public class Usuario {
 
     private String usuario;
     private String password;
+
     private String nombre;
     private String correo;
     private String telefono;
-    private String rol; // "ADMIN" o "CLIENTE"
 
-    public Usuario(String usuario, String password, String nombre, String correo, String telefono, String rol) {
+    private Rol rol;
+
+    private Zona zonaAsignada;
+
+    public Usuario(String usuario, String password, String nombre,
+                   String correo, String telefono, Rol rol) {
+
         this.usuario = usuario;
         this.password = password;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
         this.rol = rol;
-    }
-
-    public Usuario(String nombre, String correo, String telefono) {
-        this.nombre = nombre;
-        this.correo = correo;
-        this.telefono = telefono;
     }
 
     public String getUsuario() {
@@ -44,16 +44,8 @@ public class Usuario {
         return telefono;
     }
 
-    public String getRol() {
+    public Rol getRol() {
         return rol;
-    }
-
-    public void setUsuario(String usuario) {
-        this.usuario = usuario;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 
     public void setNombre(String nombre) {
@@ -68,7 +60,15 @@ public class Usuario {
         this.telefono = telefono;
     }
 
-    public void setRol(String rol) {
-        this.rol = rol;
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Zona getZonaAsignada() {
+        return zonaAsignada;
+    }
+
+    public void setZonaAsignada(Zona zonaAsignada) {
+        this.zonaAsignada = zonaAsignada;
     }
 }

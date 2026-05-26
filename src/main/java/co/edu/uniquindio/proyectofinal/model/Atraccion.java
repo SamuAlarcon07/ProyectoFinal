@@ -1,6 +1,8 @@
 package co.edu.uniquindio.proyectofinal.model;
 
 import co.edu.uniquindio.proyectofinal.model.interfaces.Accesible;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class Atraccion implements Accesible {
 
@@ -25,6 +27,10 @@ public class Atraccion implements Accesible {
 
     private String motivoCierre;
 
+    private Zona zona;
+
+    private Queue<Visitante> colaVirtual;
+
     public Atraccion(String nombre,
                      int capacidadMaxima,
                      int edadMinima,
@@ -41,159 +47,188 @@ public class Atraccion implements Accesible {
         this.alturaMinima = 0;
         this.costoAdicional = 0;
         this.permiteFastPass = false;
+
+        this.contadorVisitantes = 0;
+        this.visitantesActuales = 0;
+        this.tiempoEspera = 0;
+
+        colaVirtual = new LinkedList<>();
     }
 
-
+    // ================= VALIDACIÓN PRINCIPAL =================
     @Override
-    public boolean permitirIngreso(Visitante visitante){
+    public boolean permitirIngreso(Visitante visitante) {
 
-        /*
-        REGLA 1:
-        La atracción debe estar activa
-         */
+        if (estado != EstadoAtraccion.ACTIVA) return false;
 
-        if(estado != EstadoAtraccion.ACTIVA){
-            return false;
-        }
+        if (visitante.getEdad() < edadMinima) return false;
 
-        /*
-        REGLA 2:
-        Validar edad mínima
-         */
+        if (visitante.getEstatura() < alturaMinima) return false;
 
-        if(visitante.getEdad() < edadMinima){
-            return false;
-        }
+        if (visitantesActuales >= capacidadMaxima) return false;
 
-        /*
-        REGLA 3:
-        Validar altura mínima
-         */
+        if (costoAdicional > 0 &&
+                visitante.getTicket() instanceof TicketGeneral) {
 
-        if(visitante.getEstatura() < alturaMinima){
-            return false;
-        }
-
-        /*
-        REGLA 4:
-        Validar capacidad máxima
-         */
-
-        if(visitantesActuales >= capacidadMaxima){
-            return false;
-        }
-
-        /*
-        REGLA 5:
-        Validar pago adicional
-         */
-
-        if(costoAdicional > 0 &&
-                visitante.getTicket() instanceof TicketGeneral){
-
-            boolean pagoRealizado =
-                    visitante.pagar(costoAdicional);
-
-            if(!pagoRealizado){
+            if (!visitante.pagar(costoAdicional)) {
                 return false;
             }
         }
 
-        /*
-        REGLA 6:
-        Prioridad FastPass
-         */
-
-        if(visitante.getTicket() instanceof TicketFastPass &&
-                permiteFastPass){
-
-            System.out.println(
-                    "Ingreso prioritario FastPass"
-            );
+        if (visitante.getTicket() instanceof TicketFastPass &&
+                permiteFastPass) {
+            System.out.println("Ingreso FastPass");
         }
-
-        /*
-        Registrar ingreso
-         */
 
         visitantesActuales++;
         contadorVisitantes++;
-
-        /*
-        REGLA 7:
-        Mantenimiento automático
-         */
 
         validarMantenimiento();
 
         return true;
     }
 
-    /*
-    REGLA:
-    Mantenimiento preventivo
-     */
+    // ================= VALIDACIÓN SIMULADOR =================
+    public boolean puedeAcceder(Visitante v) {
 
-    public void validarMantenimiento(){
+        if (estado != EstadoAtraccion.ACTIVA) return false;
 
-        if(contadorVisitantes >= 500){
+        if (v.getEdad() < edadMinima) return false;
 
+        if (v.getEstatura() < alturaMinima) return false;
+
+        if (v.getSaldoVirtual() < costoAdicional) return false;
+
+        return true;
+    }
+
+    // ================= REGLAS =================
+    public void validarMantenimiento() {
+
+        if (contadorVisitantes >= 500) {
             estado = EstadoAtraccion.EN_MANTENIMIENTO;
-
-            motivoCierre =
-                    "Mantenimiento preventivo automático";
+            motivoCierre = "Mantenimiento preventivo automático";
         }
     }
 
-    /*
-    REGLA:
-    Cierre por clima
-     */
+    public void cerrarPorClima() {
 
-    public void cerrarPorClima(){
-
-        if(tipo == TipoAtraccion.ACUATICA ||
-                tipo == TipoAtraccion.MECANICA_ALTURA){
+        if (tipo == TipoAtraccion.ACUATICA ||
+                tipo == TipoAtraccion.MECANICA_ALTURA) {
 
             estado = EstadoAtraccion.CERRADA;
-
-            motivoCierre =
-                    "Cierre por condiciones climáticas";
+            motivoCierre = "Cierre por clima";
         }
     }
 
-    /*
-    REGLA:
-    Reabrir atracción
-     */
+    public boolean agregarACola(Visitante visitante){
 
-    public void abrirAtraccion(){
+        if(!puedeAcceder(visitante)){
+            return false;
+        }
 
+        colaVirtual.add(visitante);
+
+        tiempoEspera = colaVirtual.size() * 3;
+
+        return true;
+    }
+    public Visitante llamarSiguiente(){
+
+        if(colaVirtual.isEmpty()){
+            return null;
+        }
+
+        Visitante siguiente =
+                colaVirtual.poll();
+
+        tiempoEspera =
+                colaVirtual.size() * 3;
+
+        return siguiente;
+    }
+
+    public void setMotivoCierre(String motivoCierre) {
+        this.motivoCierre = motivoCierre;
+    }
+
+    public void abrirAtraccion() {
         estado = EstadoAtraccion.ACTIVA;
-
         motivoCierre = "";
     }
 
-    /*
-    REGLA:
-    Liberar visitantes después del ciclo
-     */
-
-    public void finalizarCiclo(){
-
+    public void finalizarCiclo() {
         visitantesActuales = 0;
     }
 
-    public String getId() {
-        return id;
+    // ================= GETTERS Y SETTERS =================
+
+    public Queue<Visitante> getColaVirtual() {
+        return colaVirtual;
+    }
+
+    public int getTiempoEspera() {
+        return tiempoEspera;
     }
 
     public String getNombre() {
         return nombre;
     }
 
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getCapacidadMaxima() {
+        return capacidadMaxima;
+    }
+
+    public void setCapacidadMaxima(int capacidadMaxima) {
+        this.capacidadMaxima = capacidadMaxima;
+    }
+
+    public int getEdadMinima() {
+        return edadMinima;
+    }
+
+    public void setEdadMinima(int edadMinima) {
+        this.edadMinima = edadMinima;
+    }
+
+    public double getAlturaMinima() {
+        return alturaMinima;
+    }
+
+    public void setAlturaMinima(double alturaMinima) {
+        this.alturaMinima = alturaMinima;
+    }
+
+    public double getCostoAdicional() {
+        return costoAdicional;
+    }
+
+    public void setCostoAdicional(double costoAdicional) {
+        this.costoAdicional = costoAdicional;
+    }
+
+    public int getContadorVisitantes() {
+        return contadorVisitantes;
+    }
+
+    public void setTiempoEspera(int tiempoEspera) {
+        this.tiempoEspera = tiempoEspera;
+    }
+
+    public void setContadorVisitantes(int contadorVisitantes) {
+        this.contadorVisitantes = contadorVisitantes;
+    }
+
     public TipoAtraccion getTipo() {
         return tipo;
+    }
+
+    public void setTipo(TipoAtraccion tipo) {
+        this.tipo = tipo;
     }
 
     public EstadoAtraccion getEstado() {
@@ -204,68 +239,13 @@ public class Atraccion implements Accesible {
         this.estado = estado;
     }
 
-    public int getCapacidadMaxima() {
-        return capacidadMaxima;
+    public Zona getZona() {
+        return zona;
     }
 
-    public double getAlturaMinima() {
-        return alturaMinima;
+    public void setZona(Zona zona) {
+        this.zona = zona;
     }
 
-    public int getEdadMinima() {
-        return edadMinima;
-    }
-
-    public double getCostoAdicional() {
-        return costoAdicional;
-    }
-
-    public int getContadorVisitantes() {
-        return contadorVisitantes;
-    }
-
-    public void setContadorVisitantes(int contadorVisitantes) {
-        this.contadorVisitantes = contadorVisitantes;
-    }
-
-    public int getTiempoEspera() {
-        return tiempoEspera;
-    }
-
-    public void setTiempoEspera(int tiempoEspera) {
-        this.tiempoEspera = tiempoEspera;
-    }
-
-    public String getMotivoCierre() {
-        return motivoCierre;
-    }
-
-    public void setMotivoCierre(String motivoCierre) {
-        this.motivoCierre = motivoCierre;
-    }
-
-    public int getVisitantesActuales() {
-        return visitantesActuales;
-    }
-
-    public boolean isPermiteFastPass() {
-        return permiteFastPass;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setCapacidadMaxima(int capacidadMaxima) {
-        this.capacidadMaxima = capacidadMaxima;
-    }
-
-    public void setEdadMinima(int edadMinima) {
-        this.edadMinima = edadMinima;
-    }
-
-    public void setTipo(TipoAtraccion tipo) {
-        this.tipo = tipo;
-    }
 
 }
