@@ -2,18 +2,20 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="co.edu.uniquindio.proyectofinal.viewController.MisTicketsViewController"
+            fx:controller="co.edu.uniquindio.proyectofinal.viewController.PerfilViewController"
             prefWidth="1200"
             prefHeight="720"
             stylesheets="@style.css">
 
     <children>
 
-        <!-- SIDEBAR (IGUAL A LAS DEMÁS VISTAS) -->
+        <!-- SIDEBAR -->
         <VBox prefWidth="250"
               prefHeight="720"
               spacing="20"
@@ -45,11 +47,11 @@
                         onAction="#abrirTickets"/>
 
                 <Button text="🎫 Mis Tickets"
-                        styleClass="menu-button-selected"/>
+                        styleClass="menu-button"
+                        onAction="#abrirMisTickets"/>
 
                 <Button text="👤 Perfil"
-                        styleClass="menu-button"
-                        onAction="#abrirPerfil"/>
+                        styleClass="menu-button-selected"/>
 
                 <Button text="🚪 Cerrar sesión"
                         styleClass="logout-button"
@@ -69,57 +71,96 @@
                 <!-- TITULO -->
                 <Label layoutX="50"
                        layoutY="40"
-                       text="🎟 Mis Tickets"
-                       styleClass="title-label"/>
+                       text="👤 Mi Perfil"
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 36px;
+                              -fx-font-weight: bold;"/>
 
                 <Label layoutX="50"
                        layoutY="90"
-                       text="Historial de compras realizadas"
-                       styleClass="subtitle-label"/>
+                       text="Información del usuario"
+                       style="-fx-text-fill: #cbd5e1;
+                              -fx-font-size: 18px;"/>
 
-                <!-- TABLA -->
-                <TableView fx:id="tablaMisTickets"
-                           layoutX="50"
-                           layoutY="150"
-                           prefWidth="860"
-                           prefHeight="450">
-
-                    <columns>
-
-                        <TableColumn fx:id="colTipo" text="Ticket" prefWidth="200"/>
-                        <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="120"/>
-                        <TableColumn fx:id="colTotal" text="Total" prefWidth="180"/>
-                        <TableColumn fx:id="colMetodo" text="Pago" prefWidth="180"/>
-                        <TableColumn fx:id="colFecha" text="Fecha" prefWidth="180"/>
-
-                    </columns>
-
-                </TableView>
-
-                <!-- BOTONES -->
-                <HBox layoutX="50"
-                      layoutY="620"
-                      spacing="20">
+                <!-- CARD PERFIL -->
+                <VBox layoutX="50"
+                      layoutY="140"
+                      prefWidth="860"
+                      spacing="20"
+                      style="-fx-background-color: rgba(255,255,255,0.06);
+                             -fx-background-radius: 20;
+                             -fx-padding: 25;">
 
                     <children>
 
-                        <Button text="🗑 Eliminar"
-                                onAction="#eliminarTicket"
-                                style="-fx-background-color: #ef4444;
-                                       -fx-text-fill: white;
-                                       -fx-background-radius: 10;
-                                       -fx-padding: 10 20;"/>
+                        <!-- FOTO -->
+                        <ImageView fitWidth="120"
+                                   fitHeight="120"
+                                   preserveRatio="true">
 
-                        <Button text="⬇ Descargar"
-                                onAction="#descargarTicket"
-                                style="-fx-background-color: #38bdf8;
-                                       -fx-text-fill: white;
-                                       -fx-background-radius: 10;
-                                       -fx-padding: 10 20;"/>
+                            <image>
+                                <Image url="@images/user.png"/>
+                            </image>
+
+                        </ImageView>
+
+                        <!-- INFO -->
+                        <GridPane hgap="20" vgap="15">
+
+                            <children>
+
+                                <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                                       style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;"/>
+
+                                <Label fx:id="lblNombre" text="Samuel"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                       style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+
+                                <Label text="Correo:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                                       style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;"/>
+
+                                <Label fx:id="lblCorreo" text="usuario@email.com"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                       style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+
+                                <Label text="Tipo de cuenta:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                                       style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;"/>
+
+                                <Label fx:id="lblTipo" text="Cliente"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                       style="-fx-text-fill: #38bdf8; -fx-font-size: 16px;"/>
+
+                            </children>
+
+                        </GridPane>
+
+                        <!-- BOTONES -->
+                        <HBox spacing="15">
+
+                            <children>
+
+                                <Button text="✏ Editar perfil"
+                                        onAction="#editarPerfil"
+                                        style="-fx-background-color: #38bdf8;
+               -fx-text-fill: white;
+               -fx-background-radius: 10;
+               -fx-padding: 10 20;"/>
+
+                                <Button text="🔒 Cambiar contraseña"
+                                        onAction="#cambiarContrasena"
+                                        style="-fx-background-color: #1e293b;
+               -fx-text-fill: white;
+               -fx-border-color: #38bdf8;
+               -fx-border-radius: 10;
+               -fx-padding: 10 20;"/>
+
+                            </children>
+
+                        </HBox>
 
                     </children>
 
-                </HBox>
+                </VBox>
 
             </children>
 
