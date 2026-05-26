@@ -7,3 +7,110 @@
 .text-field, .password-field{
     -fx-background-radius: 10;
 }
+
+.root{
+    -fx-font-family: "Segoe UI";
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    -fx-background-color: linear-gradient(to bottom, #03142c, #081f45);
+}
+
+.logo-label{
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 30 0;
+}
+
+.menu-button{
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-pref-width: 210;
+    -fx-pref-height: 45;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover{
+    -fx-background-color: #12396b;
+}
+
+.logout-button{
+    -fx-background-color: #b71c1c;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-pref-width: 210;
+    -fx-pref-height: 45;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+/* MAIN */
+
+.main-pane{
+    -fx-background-color: #071a35;
+}
+
+.title-label{
+    -fx-text-fill: white;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.subtitle-label{
+    -fx-text-fill: #b8c7e0;
+    -fx-font-size: 16px;
+}
+
+/* CARDS */
+
+.card-blue{
+    -fx-background-color: linear-gradient(to bottom, #00bcd4, #006064);
+    -fx-background-radius: 20;
+}
+
+.card-purple{
+    -fx-background-color: linear-gradient(to bottom, #7c4dff, #311b92);
+    -fx-background-radius: 20;
+}
+
+.card-pink{
+    -fx-background-color: linear-gradient(to bottom, #e040fb, #880e4f);
+    -fx-background-radius: 20;
+}
+
+.card-red{
+    -fx-background-color: linear-gradient(to bottom, #ff5252, #b71c1c);
+    -fx-background-radius: 20;
+}
+
+.card-icon{
+    -fx-font-size: 40px;
+}
+
+.card-title{
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.card-description{
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.card-button{
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 50;
+    -fx-pref-width: 45;
+    -fx-pref-height: 45;
+    -fx-cursor: hand;
+}
