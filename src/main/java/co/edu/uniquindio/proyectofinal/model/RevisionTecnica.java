@@ -68,3 +68,4 @@ public class RevisionTecnica {
     public void setAtraccion(Atraccion atraccion) {
         this.atraccion = atraccion;
     }
+}
