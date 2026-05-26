@@ -25,6 +25,7 @@ public class Atraccion implements Accesible {
 
     private String motivoCierre;
 
+
     public Atraccion(String id,
                      String nombre,
                      TipoAtraccion tipo,
